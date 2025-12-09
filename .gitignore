@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# other ignores
+.venv/
+__pycache__/
+debug
+.env
+.vscode/
+web/
+build/

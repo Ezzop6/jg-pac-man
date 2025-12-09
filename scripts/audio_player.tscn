@@ -1,0 +1,58 @@
+[gd_scene load_steps=13 format=3 uid="uid://ciu251ogvqqod"]
+
+[ext_resource type="Script" uid="uid://d0tj5hdprnx1y" path="res://scripts/audio_player.gd" id="1_wb0fx"]
+[ext_resource type="AudioStream" uid="uid://bpby445o1qqie" path="res://assets/audio/waka/waka1.wav" id="2_i26oj"]
+[ext_resource type="AudioStream" uid="uid://0t2hkhu25mc8" path="res://assets/audio/waka/waka2.wav" id="3_y4w78"]
+[ext_resource type="AudioStream" uid="uid://mt1w8utgbgyk" path="res://assets/audio/waka/waka3.wav" id="4_fjyps"]
+[ext_resource type="AudioStream" uid="uid://c33y43m0ftmr5" path="res://assets/audio/waka/waka4.wav" id="5_lgbp4"]
+[ext_resource type="AudioStream" uid="uid://ck43hs2imuixj" path="res://assets/audio/waka/waka5.wav" id="6_yik7g"]
+[ext_resource type="AudioStream" uid="uid://cscipqg0y8kyg" path="res://assets/audio/waka/waka6.wav" id="7_4plmm"]
+[ext_resource type="AudioStream" uid="uid://cwx2auu0dvx7l" path="res://assets/audio/pacman_death.wav" id="8_fjyps"]
+[ext_resource type="AudioStream" uid="uid://rm0g2cieegsl" path="res://assets/audio/pacman_beginning.wav" id="9_y4w78"]
+[ext_resource type="AudioStream" uid="uid://bc18lhpueeo7y" path="res://assets/audio/pacman_eatfruit.wav" id="10_lgbp4"]
+[ext_resource type="AudioStream" uid="uid://b1uq2it4mxtll" path="res://assets/audio/pacman_chomp.wav" id="10_yik7g"]
+[ext_resource type="AudioStream" uid="uid://do2qbp8601prm" path="res://assets/audio/pacman_eatghost.wav" id="12_yik7g"]
+
+[node name="AudioPlayer" type="Node"]
+script = ExtResource("1_wb0fx")
+
+[node name="WakaSound" type="Node" parent="."]
+
+[node name="Waka1" type="AudioStreamPlayer" parent="WakaSound"]
+stream = ExtResource("2_i26oj")
+volume_db = -13.065
+
+[node name="Waka2" type="AudioStreamPlayer" parent="WakaSound"]
+stream = ExtResource("3_y4w78")
+
+[node name="Waka3" type="AudioStreamPlayer" parent="WakaSound"]
+stream = ExtResource("4_fjyps")
+
+[node name="Waka4" type="AudioStreamPlayer" parent="WakaSound"]
+stream = ExtResource("5_lgbp4")
+
+[node name="Waka5" type="AudioStreamPlayer" parent="WakaSound"]
+stream = ExtResource("6_yik7g")
+
+[node name="Waka6" type="AudioStreamPlayer" parent="WakaSound"]
+stream = ExtResource("7_4plmm")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_fjyps")
+volume_db = -10.0
+
+[node name="IntroMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_y4w78")
+volume_db = -10.0
+
+[node name="PowerPelletSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_yik7g")
+volume_db = -7.0
+
+[node name="EatingFruitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_lgbp4")
+volume_db = -10.0
+
+[node name="EatingGhostSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_yik7g")
+volume_db = -8.0

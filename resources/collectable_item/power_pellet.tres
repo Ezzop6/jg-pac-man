@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CollectableItem" load_steps=4 format=3 uid="uid://tojslnri2bgn"]
+
+[ext_resource type="Texture2D" uid="uid://p00j0h7awvxw" path="res://assets/collectable_item/collectables.svg" id="1_ct48y"]
+[ext_resource type="Script" uid="uid://crd7ej2h34r4b" path="res://resources/collectable_item.gd" id="1_sswax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct48y"]
+atlas = ExtResource("1_ct48y")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_sswax")
+item_name = "Power Pellet"
+item_type = 1
+item_value = 50
+item_texture = SubResource("AtlasTexture_ct48y")
+metadata/_custom_type_script = "uid://crd7ej2h34r4b"

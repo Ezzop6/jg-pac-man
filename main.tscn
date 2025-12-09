@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://w0tbwuva3he4"]
+
+[ext_resource type="Script" uid="uid://ll1yw0an4c7y" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c8blfof5e4wqs" path="res://scenes/ui/main_menu.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://fk8pp48jbm2p" path="res://scenes/ui/ui.gd" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://2bohw6qj58jh" path="res://scenes/ui/in_game_ui.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://dhfqrdtvlgndb" path="res://scenes/level.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ciu251ogvqqod" path="res://scripts/audio_player.tscn" id="6_7mycd"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ig7tw")
+
+[node name="UI" type="Node" parent="."]
+script = ExtResource("2_lquwl")
+
+[node name="InGameUI" parent="UI" instance=ExtResource("3_1bvp3")]
+
+[node name="MainMenu" parent="UI" instance=ExtResource("2_0xm2m")]
+
+[node name="Level" type="Node" parent="."]
+script = ExtResource("3_h2yge")
+
+[node name="Container" type="Node" parent="Level"]
+
+[node name="Spawner" type="MultiplayerSpawner" parent="Level"]
+_spawnable_scenes = PackedStringArray("uid://d4elefh4ffe60")
+spawn_path = NodePath("../Container")
+
+[node name="AudioPlayer" parent="." instance=ExtResource("6_7mycd")]

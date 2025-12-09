@@ -1,0 +1,67 @@
+services:
+
+  game-server:
+    container_name: game-server
+    build:
+      context: ./build/server
+    restart: always
+    env_file: .env
+    ports:
+      - "${GAME_SERVER_PORT}:9080"
+    volumes:
+      - ./build/server:/app:ro 
+    networks:
+      - game-net
+    environment:
+      - GODOT_HEADLESS=true
+      - SERVER_PORT=9080
+    command: ["--headless", "--main-pack", "/app/server.pck", "-v","--features", "dedicated_server"]
+
+  web:
+    container_name: web
+    build:
+      context: ./web
+    restart: always
+    env_file: .env
+    ports:
+      - ${WEB_PORT}:${WEB_PORT}
+    volumes:
+      - ./web:/app
+      - ./build/client:/godot_client:ro
+    networks:
+      - game-net
+
+  mongo:
+    container_name: mongo
+    image: mongo
+    restart: always
+    env_file: .env
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - game-net
+
+  mongo-express:
+    container_name: mongo-express
+    image: mongo-express
+    restart: always
+    env_file: .env
+    ports:
+      - ${MONGO_EXPRESS_PORT}:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: true
+      ME_CONFIG_BASICAUTH_USERNAME: ${ME_CONFIG_BASICAUTH_USERNAME}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${ME_CONFIG_BASICAUTH_PASSWORD}
+    networks:
+      - game-net
+
+networks:
+  game-net:
+    driver: bridge
+
+volumes:
+  mongo-data: {}

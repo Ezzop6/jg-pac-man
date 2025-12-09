@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="128"
+   height="128"
+   viewBox="0 0 128 128"
+   sodipodi:docname="map_borders.svg"
+   inkscape:version="1.4.2 (1:1.4.2+202505120737+ebf0e940d0)"
+   inkscape:export-filename="map_borders.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="true"
+     inkscape:zoom="1.9460012"
+     inkscape:cx="89.671064"
+     inkscape:cy="20.298034"
+     inkscape:window-width="1522"
+     inkscape:window-height="1049"
+     inkscape:window-x="1085"
+     inkscape:window-y="1102"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="32"
+       spacingy="32"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#df0000"
+       opacity="0.71764706"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+    <inkscape:grid
+       id="grid2"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="4"
+       spacingy="4"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1">
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="M 8,8 H 24 V 88 H 8 Z"
+       id="path3" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="m 8,104 v 16 h 16 v -16 z"
+       id="path4" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="m 40,104 h 80 v 16 H 40 Z"
+       id="path5" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="m 40,8 h 24 v 16 h -8 v 8 H 40 Z"
+       id="path10" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="m 56,32 v 8 h 8 v 16 h -8 v 8 H 40 V 32 Z"
+       id="path11" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="m 64,40 h 8 v -8 h 16 v 8 h 8 l -10e-7,15.983546 L 88,56 v 8 H 72 v -8 h -8 z"
+       id="path12" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="M 120,8.000004 V 32 H 104 V 24 H 95.999998 V 8.000004 Z"
+       id="path13" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="M 95.999998,24 H 88 v 8 H 72 V 24 H 64 V 8.000004 h 31.999998 z"
+       id="path14" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="M 120,88 H 96 V 72 h 8 v -8.000002 h 16 z"
+       id="path15" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="M 104,63.999998 V 56 H 96 V 40 h 8 v -8 h 16 v 31.999998 z"
+       id="path16" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="M 40,88 V 64 h 16 v 8 h 8 v 16 z"
+       id="path17" />
+    <path
+       style="fill:#ffffff;stroke:#0b2293;stroke-width:2;stroke-linecap:square;paint-order:stroke fill markers;fill-opacity:0;stroke-opacity:1"
+       d="m 64,72 h 8 v -8 h 16 v 8 h 8 V 88 H 64 Z"
+       id="path18" />
+  </g>
+</svg>

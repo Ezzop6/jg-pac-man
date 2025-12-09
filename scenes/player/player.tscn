@@ -1,0 +1,130 @@
+[gd_scene load_steps=17 format=3 uid="uid://bkbmdfajmnw52"]
+
+[ext_resource type="Script" uid="uid://d2rr7743mcjg6" path="res://scenes/player/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://dbqlm3bl48q65" path="res://assets/pac_man/pac_man.svg" id="2_dovo2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
+radius = 14.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmlin"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gtgg"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h17s1"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_je7p5"]
+atlas = ExtResource("2_dovo2")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gx1jg"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_dovo2")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_gmlin")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_lvxji")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_p47bc")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_75vfm")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_0owmy")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_qek5x")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_5gtgg")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_h17s1")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_je7p5")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
+radius = 8.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_g2els"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Sprite2D:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Player" type="CharacterBody2D" groups=["players"]]
+collision_layer = 2
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gx1jg")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="PlayerArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerArea"]
+shape = SubResource("CircleShape2D_qhqgy")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_g2els")
+
+[node name="ImmortalTimer" type="Timer" parent="."]
+
+[node name="DeadBlinkingTimer" type="Timer" parent="."]
+
+[node name="PowerUpEatenTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="PlayerArea" to="." method="_on_collectables_area_area_entered"]
+[connection signal="timeout" from="ImmortalTimer" to="." method="_on_immortal_timeout"]
+[connection signal="timeout" from="DeadBlinkingTimer" to="." method="_on_dead_blinking_timeout"]
+[connection signal="timeout" from="PowerUpEatenTimer" to="." method="_on_power_up_eaten_timer_timeout"]
